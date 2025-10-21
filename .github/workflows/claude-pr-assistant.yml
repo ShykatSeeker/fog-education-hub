@@ -1,0 +1,21 @@
+name: Claude PR assistant
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+  workflow_dispatch: {}
+
+jobs:
+  claude-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Claude Code Action (example)
+        uses: anthropics/claude-code-action@v1
+        with:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Show result marker
+        run: echo "Claude action finished (check logs above for details)"
